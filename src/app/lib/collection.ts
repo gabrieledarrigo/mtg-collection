@@ -110,17 +110,17 @@ export async function getCollectionItems(
     where.card = cardWhere;
   }
 
-  if (sort.quantity) {
-    orderBy.push({
-      quantity: sort.quantity,
-    });
-  }
-
   if (sort.name) {
     orderBy.push({
       card: {
         name: sort.name,
       },
+    });
+  }
+
+  if (sort.quantity) {
+    orderBy.push({
+      quantity: sort.quantity,
     });
   }
 

@@ -258,8 +258,8 @@ describe("collection", () => {
 
     it("should sort the results with the given sort criteria and a createdAt tiebreak", async () => {
       const sort = createMock<SortCriteria>({
-        quantity: SortDirection.ASC,
         name: SortDirection.DESC,
+        quantity: SortDirection.ASC,
       });
 
       await getCollectionItems({}, sort);
@@ -269,12 +269,12 @@ describe("collection", () => {
         expect.objectContaining({
           orderBy: [
             {
-              quantity: sort.quantity,
-            },
-            {
               card: {
                 name: sort.name,
               },
+            },
+            {
+              quantity: sort.quantity,
             },
             {
               createdAt: SortDirection.DESC,
