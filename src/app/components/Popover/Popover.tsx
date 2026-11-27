@@ -37,9 +37,7 @@ export function Popover({
                 {title}
               </BasePopover.Title>
             )}
-            <BasePopover.Description className={styles.description}>
-              {children}
-            </BasePopover.Description>
+            <div className={styles.description}>{children}</div>
           </BasePopover.Popup>
         </BasePopover.Positioner>
       </BasePopover.Portal>

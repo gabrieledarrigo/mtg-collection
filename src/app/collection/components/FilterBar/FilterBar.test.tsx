@@ -7,7 +7,7 @@ import {
   beforeAll,
   afterAll,
 } from "@jest/globals";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   FilterBar,
@@ -26,6 +26,12 @@ describe("FilterBar", () => {
     new URLSearchParams() as navigation.ReadonlyURLSearchParams;
 
   const setSearchParams = jest.fn();
+
+  function withSearchParams(
+    params: string | string[][],
+  ): navigation.ReadonlyURLSearchParams {
+    return new URLSearchParams(params) as navigation.ReadonlyURLSearchParams;
+  }
 
   const availableSets: FilterBarProps["availableSets"] = [
     {
@@ -153,9 +159,7 @@ describe("FilterBar", () => {
   });
 
   it("should select the table toggle when the search parameter view is equal to table", () => {
-    const withTableView = new URLSearchParams([
-      ["view", ViewToggle.TABLE],
-    ]) as navigation.ReadonlyURLSearchParams;
+    const withTableView = withSearchParams([["view", ViewToggle.TABLE]]);
 
     jest.spyOn(navigation, "useSearchParams").mockReturnValue(withTableView);
 
@@ -177,5 +181,117 @@ describe("FilterBar", () => {
     tableToggle.click();
 
     expect(tableToggle).toHaveAttribute("aria-pressed");
+  });
+
+  it("should render a sort button", () => {
+    render(<FilterBar availableSets={availableSets} />);
+
+    const sortButton = screen.getByRole("button", { name: "Sort" });
+
+    expect(sortButton).toBeInTheDocument();
+  });
+
+  it("should show the sort directions from the search params", async () => {
+    const withSort = withSearchParams([
+      ["sort", "name.asc"],
+      ["sort", "quantity.desc"],
+    ]);
+
+    jest.spyOn(navigation, "useSearchParams").mockReturnValue(withSort);
+
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const nameRow = screen.getByText("Name").parentElement!;
+    const quantityRow = screen.getByText("Quantity").parentElement!;
+
+    expect(
+      within(nameRow).getByRole("button", { name: "Asc" }),
+    ).toHaveAttribute("data-pressed");
+    expect(
+      within(quantityRow).getByRole("button", { name: "Desc" }),
+    ).toHaveAttribute("data-pressed");
+  });
+
+  it("should add a sort to the search params when there is none", async () => {
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const nameRow = screen.getByText("Name").parentElement!;
+    await user.click(within(nameRow).getByRole("button", { name: "Asc" }));
+
+    expect(setSearchParams).toHaveBeenCalledWith({ sort: ["name.asc"] });
+  });
+
+  it("should keep the existing sorts when a new one is added", async () => {
+    const withSort = withSearchParams([["sort", "name.asc"]]);
+
+    jest.spyOn(navigation, "useSearchParams").mockReturnValue(withSort);
+
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const quantityRow = screen.getByText("Quantity").parentElement!;
+    await user.click(within(quantityRow).getByRole("button", { name: "Desc" }));
+
+    expect(setSearchParams).toHaveBeenCalledWith({
+      sort: ["name.asc", "quantity.desc"],
+    });
+  });
+
+  it("should replace the direction of a field that is already sorted", async () => {
+    const withSort = withSearchParams([
+      ["sort", "name.asc"],
+      ["sort", "quantity.desc"],
+    ]);
+
+    jest.spyOn(navigation, "useSearchParams").mockReturnValue(withSort);
+
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const nameRow = screen.getByText("Name").parentElement!;
+    await user.click(within(nameRow).getByRole("button", { name: "Desc" }));
+
+    expect(setSearchParams).toHaveBeenCalledWith({
+      sort: ["name.desc", "quantity.desc"],
+    });
+  });
+
+  it("should remove only the sort set to None", async () => {
+    const withSort = withSearchParams([
+      ["sort", "name.asc"],
+      ["sort", "quantity.desc"],
+    ]);
+
+    jest.spyOn(navigation, "useSearchParams").mockReturnValue(withSort);
+
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const nameRow = screen.getByText("Name").parentElement!;
+    await user.click(within(nameRow).getByRole("button", { name: "None" }));
+
+    expect(setSearchParams).toHaveBeenCalledWith({ sort: ["quantity.desc"] });
+  });
+
+  it("should remove the sort param when the last sort is set to None", async () => {
+    const withSort = withSearchParams([["sort", "name.asc"]]);
+
+    jest.spyOn(navigation, "useSearchParams").mockReturnValue(withSort);
+
+    render(<FilterBar availableSets={availableSets} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const nameRow = screen.getByText("Name").parentElement!;
+    await user.click(within(nameRow).getByRole("button", { name: "None" }));
+
+    expect(setSearchParams).toHaveBeenCalledWith({ sort: null });
   });
 });

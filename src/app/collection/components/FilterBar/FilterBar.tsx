@@ -9,8 +9,9 @@ import { collectionSearchParams } from "@app/collection/schemas/searchParams.sch
 import { Input } from "@app/components/Input/Input";
 import { useDebounce } from "@app/hooks/useDebounce";
 import { Checkbox } from "@app/components/Checkbox/Checkbox";
-import styles from "./FilterBar.module.css";
 import { Select } from "@app/components/Select/Select";
+import { SortPopover, SortPopoverValue } from "../SortPopover/SortPopover";
+import styles from "./FilterBar.module.css";
 
 export type FilterBarProps = {
   availableSets: {
@@ -31,6 +32,7 @@ export function FilterBar({ availableSets }: FilterBarProps) {
     color: searchParams.getAll("color"),
     setCode: searchParams.getAll("setCode"),
     view: searchParams.get("view") ?? "",
+    sort: searchParams.getAll("sort"),
   });
 
   const onSearch = (search: string) => {
@@ -56,6 +58,21 @@ export function FilterBar({ availableSets }: FilterBarProps) {
 
   const onToggleChange = (view: ViewToggle) => {
     setSearchParams({ view });
+  };
+
+  const onSortChange = (value: SortPopoverValue) => {
+    const current = {
+      ...params.sort,
+      [value.field]: value.direction,
+    };
+
+    const sort = Object.entries(current)
+      .filter(([, direction]) => direction !== null)
+      .map(([field, direction]) => `${field}.${direction}`);
+
+    setSearchParams({
+      sort: sort.length > 0 ? sort : null,
+    });
   };
 
   return (
@@ -117,6 +134,8 @@ export function FilterBar({ availableSets }: FilterBarProps) {
           value={params.view}
           onChange={onToggleChange}
         />
+
+        <SortPopover sortCriteria={params.sort} onChange={onSortChange} />
       </div>
     </div>
   );
