@@ -51,4 +51,20 @@ describe("Button", () => {
 
     expect(screen.getByRole("button")).toBeDisabled();
   });
+
+  it("should accept custom class names", () => {
+    render(<Button className="red">Click Me</Button>);
+
+    const buttonElement = screen.getByRole("button", { name: "Click Me" });
+
+    expect(buttonElement).toHaveClass("red");
+  });
+
+  it("should accept native button props", () => {
+    render(<Button aria-label="Activate">Click Me</Button>);
+
+    const buttonElement = screen.getByLabelText("Activate");
+
+    expect(buttonElement).toBeInTheDocument();
+  });
 });
