@@ -1,0 +1,15 @@
+.sort-popover__button {
+  height: 2.18rem;
+}
+
+.sort-popover__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-0-5);
+  margin: 1rem 0;
+}
+
+.sort-popover__label {
+  font-size: var(--size-small);
+}
