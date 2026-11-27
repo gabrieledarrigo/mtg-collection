@@ -15,6 +15,21 @@ exports[`Icon renders the arrow-backward icon correctly 1`] = `
 </svg>
 `;
 
+exports[`Icon renders the arrow-downward icon correctly 1`] = `
+<svg
+  data-testid="icon-arrow-downward"
+  fill="currentColor"
+  height="30"
+  viewBox="0 0 30 30"
+  width="30"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M16.5,21.5l8.8-8.7l2.2,2.2L15,27.5L2.5,15l2.2-2.2l8.8,8.7v-19h3.1V21.5z"
+  />
+</svg>
+`;
+
 exports[`Icon renders the arrow-drop-down icon correctly 1`] = `
 <svg
   data-testid="icon-arrow-drop-down"
@@ -41,6 +56,21 @@ exports[`Icon renders the arrow-forward icon correctly 1`] = `
 >
   <path
     d="M21.5,13.4l-8.8-8.8L15,2.5L27.5,15L15,27.5l-2.2-2.2l8.8-8.7h-19v-3.1H21.5z"
+  />
+</svg>
+`;
+
+exports[`Icon renders the arrow-upward icon correctly 1`] = `
+<svg
+  data-testid="icon-arrow-upward"
+  fill="currentColor"
+  height="30"
+  viewBox="0 0 30 30"
+  width="30"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M13.4,8.5l-8.8,8.8L2.5,15L15,2.5L27.5,15l-2.2,2.2l-8.8-8.8v19h-3.1V8.5z"
   />
 </svg>
 `;
@@ -86,6 +116,21 @@ exports[`Icon renders the close icon correctly 1`] = `
 >
   <path
     d="M7,25,5,23l8-8L5,7,7,5l8,8,8-8,2,2-8,8,8,8-2,2-8-8Z"
+  />
+</svg>
+`;
+
+exports[`Icon renders the dash icon correctly 1`] = `
+<svg
+  data-testid="icon-dash"
+  fill="currentColor"
+  height="30"
+  viewBox="0 0 30 30"
+  width="30"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M4.5,16.5v-3h21v3H4.5z"
   />
 </svg>
 `;
@@ -191,6 +236,21 @@ exports[`Icon renders the search icon correctly 1`] = `
 >
   <path
     d="M25.56,27.5l-8.75-8.75a8.21,8.21,0,0,1-2.4,1.32,8.54,8.54,0,0,1-2.88.49,8.71,8.71,0,0,1-6.41-2.63,8.68,8.68,0,0,1-2.62-6.4A8.71,8.71,0,0,1,5.12,5.12,8.71,8.71,0,0,1,11.53,2.5a8.68,8.68,0,0,1,6.4,2.62,8.71,8.71,0,0,1,2.63,6.41,8.54,8.54,0,0,1-.49,2.88,8.21,8.21,0,0,1-1.32,2.4l8.75,8.75Zm-14-9.72A6,6,0,0,0,16,16a6,6,0,0,0,1.83-4.42A6,6,0,0,0,16,7.1a6,6,0,0,0-4.42-1.82,6.21,6.21,0,0,0-6.25,6.25A6,6,0,0,0,7.1,16,6,6,0,0,0,11.53,17.78Z"
+  />
+</svg>
+`;
+
+exports[`Icon renders the swap-vertical icon correctly 1`] = `
+<svg
+  data-testid="icon-swap-vertical"
+  fill="currentColor"
+  height="30"
+  viewBox="0 0 30 30"
+  width="30"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M9.2,16.4V6.1L5.5,9.8l-2.1-2l7.2-7.2l7.2,7.2l-2.1,2l-3.7-3.7v10.4H9.2z M19.3,29.5l-7.2-7.2l2.1-2l3.7,3.7V13.6h2.9v10.4l3.7-3.7l2.1,2L19.3,29.5z"
   />
 </svg>
 `;
