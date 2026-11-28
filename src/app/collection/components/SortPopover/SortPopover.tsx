@@ -49,6 +49,7 @@ export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
         <Button
           variant={ButtonVariant.NEUTRAL}
           className={styles["sort-popover__button"]}
+          title="Sort"
           aria-label="Sort"
         >
           <Icon name={IconName.SWAP_VERTICAL} size={20} />

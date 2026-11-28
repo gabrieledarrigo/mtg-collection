@@ -36,7 +36,7 @@
   }
 }
 
-.filter__toggle {
+.filter__toggles {
   margin-top: var(--spacing-1);
   display: flex;
   gap: var(--spacing-1);

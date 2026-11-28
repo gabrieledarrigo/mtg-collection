@@ -114,13 +114,14 @@ export function FilterBar({ availableSets }: FilterBarProps) {
                   <span className="visually-hidden">Filter by {color}</span>
                 </>
               }
+              title={`Filter by ${color}`}
               ariaLabel={`Filter by ${color}`}
             />
           ))}
         </div>
       </div>
 
-      <div className={styles.filter__toggle}>
+      <div className={styles.filter__toggles}>
         <Toggle
           options={[
             { value: ViewToggle.GRID, icon: IconName.GRID, label: "Grid view" },

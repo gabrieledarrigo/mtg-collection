@@ -53,6 +53,7 @@ export function Toggle<T extends string>({
           key={option.value}
           value={option.value}
           aria-label={option.label}
+          title={option.icon ? option.label : undefined}
           className={styles.toggle}
         >
           {option.icon ? <Icon name={option.icon} size={20} /> : option.label}
