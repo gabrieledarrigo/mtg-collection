@@ -4,7 +4,7 @@ import { Toggle, ToggleOption, ToggleVariant } from "./Toggle";
 import { IconName } from "../Icon/Icon";
 
 describe("Toggle", () => {
-  const defaultOptions: [ToggleOption<string>, ToggleOption<string>] = [
+  const defaultOptions: ToggleOption<string>[] = [
     { value: "a", label: "Option A" },
     { value: "b", label: "Option B" },
   ];
@@ -59,6 +59,22 @@ describe("Toggle", () => {
       expect(container.firstChild).toHaveClass(`toggle-group--${variant}`);
     },
   );
+
+  it("should render the given aria-label", () => {
+    render(
+      <Toggle
+        options={defaultOptions}
+        value="a"
+        variant={ToggleVariant.PRIMARY}
+        onChange={() => {}}
+        ariaLabel="Toggle by"
+      />,
+    );
+
+    expect(
+      screen.getByRole("group", { name: "Toggle by" }),
+    ).toBeInTheDocument();
+  });
 
   it("should mark the selected option as pressed", () => {
     render(

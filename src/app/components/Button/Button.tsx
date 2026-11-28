@@ -12,25 +12,25 @@ export enum ButtonVariant {
 
 export type ButtonProps = {
   variant?: ButtonVariant;
-  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-  disabled?: boolean;
-  title?: string;
   children: React.ReactNode;
-};
+} & React.ComponentProps<"button">;
 
 export function Button({
   variant = ButtonVariant.PRIMARY,
   onClick,
   disabled = false,
   title,
+  className,
   children,
+  ...rest
 }: ButtonProps) {
   return (
     <BaseButton
-      className={`${styles.button} ${styles[`button--${variant}`]} ${disabled ? styles["button--disabled"] : ""}`}
+      className={`${styles.button} ${styles[`button--${variant}`]} ${disabled ? styles["button--disabled"] : ""} ${className ?? ""}`}
       onClick={onClick}
       title={title}
       disabled={disabled}
+      {...rest}
     >
       {children}
     </BaseButton>

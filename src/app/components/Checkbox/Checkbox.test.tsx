@@ -42,6 +42,14 @@ describe("Checkbox", () => {
     expect(screen.getByText("Filter")).toBeInTheDocument();
   });
 
+  it("should show the title on hover", () => {
+    render(
+      <Checkbox checked={false} onChange={() => {}} title="Filter by White" />,
+    );
+
+    expect(screen.getByTitle("Filter by White")).toBeInTheDocument();
+  });
+
   it("should be checked when checked prop is true", () => {
     render(<Checkbox checked={true} onChange={() => {}} />);
 

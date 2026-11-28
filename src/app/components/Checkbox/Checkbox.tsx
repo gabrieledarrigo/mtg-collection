@@ -8,6 +8,7 @@ export type CheckboxProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
   id?: string;
+  title?: string;
   label?: string | React.ReactNode;
   ariaLabel?: string;
   icon?: IconName;
@@ -20,6 +21,7 @@ export function Checkbox({
   checked,
   onChange,
   id,
+  title,
   label,
   ariaLabel,
   icon,
@@ -34,7 +36,7 @@ export function Checkbox({
   };
 
   return (
-    <div className={styles.checkbox}>
+    <div className={styles.checkbox} title={title}>
       <BaseCheckbox.Root
         id={id}
         checked={checked}

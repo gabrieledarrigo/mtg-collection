@@ -15,10 +15,11 @@ export type ToggleOption<T extends string> = {
 };
 
 export type ToggleProps<T extends string> = {
-  options: [ToggleOption<T>, ToggleOption<T>];
+  options: ToggleOption<T>[];
   value: T;
   variant: ToggleVariant;
   onChange: (value: T) => void;
+  ariaLabel?: string;
   disabled?: boolean;
 };
 
@@ -27,6 +28,7 @@ export function Toggle<T extends string>({
   value,
   variant,
   onChange,
+  ariaLabel,
   disabled = false,
 }: ToggleProps<T>) {
   const onValueChange = (groupValue: T[]) => {
@@ -43,6 +45,7 @@ export function Toggle<T extends string>({
       value={[value]}
       onValueChange={onValueChange}
       disabled={disabled}
+      aria-label={ariaLabel}
       className={`${styles["toggle-group"]} ${styles[`toggle-group--${variant}`]}`}
     >
       {options.map((option) => (
@@ -50,6 +53,7 @@ export function Toggle<T extends string>({
           key={option.value}
           value={option.value}
           aria-label={option.label}
+          title={option.icon ? option.label : undefined}
           className={styles.toggle}
         >
           {option.icon ? <Icon name={option.icon} size={20} /> : option.label}
