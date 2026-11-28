@@ -34,6 +34,7 @@ export enum Color {
 export enum SortField {
   name = "name",
   quantity = "quantity",
+  set = "set",
 }
 
 export enum SortDirection {

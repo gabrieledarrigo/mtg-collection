@@ -260,6 +260,7 @@ describe("collection", () => {
       const sort = createMock<SortCriteria>({
         name: SortDirection.DESC,
         quantity: SortDirection.ASC,
+        set: SortDirection.ASC,
       });
 
       await getCollectionItems({}, sort);
@@ -274,8 +275,19 @@ describe("collection", () => {
               },
             },
             {
+              card: {
+                setName: sort.set,
+              },
+            },
+            {
+              card: {
+                collectorNumber: sort.set,
+              },
+            },
+            {
               quantity: sort.quantity,
             },
+
             {
               createdAt: SortDirection.DESC,
             },

@@ -17,6 +17,7 @@ export type SortPopoverProps = {
 
 export const SortPopoverLabel: Record<SortField, string> = {
   [SortField.name]: "Name",
+  [SortField.set]: "Set",
   [SortField.quantity]: "Quantity",
 };
 

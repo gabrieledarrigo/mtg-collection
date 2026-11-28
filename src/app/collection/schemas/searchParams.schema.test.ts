@@ -13,6 +13,8 @@ describe("collectionSearchParams", () => {
     it.each([
       ["name.asc", { name: "asc" }],
       ["name.desc", { name: "desc" }],
+      ["set.asc", { set: "asc" }],
+      ["set.desc", { set: "desc" }],
       ["quantity.asc", { quantity: "asc" }],
       ["quantity.desc", { quantity: "desc" }],
     ])(

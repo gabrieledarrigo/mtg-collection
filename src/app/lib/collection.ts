@@ -118,6 +118,20 @@ export async function getCollectionItems(
     });
   }
 
+  if (sort.set) {
+    orderBy.push({
+      card: {
+        setName: sort.set,
+      },
+    });
+
+    orderBy.push({
+      card: {
+        collectorNumber: sort.set,
+      },
+    });
+  }
+
   if (sort.quantity) {
     orderBy.push({
       quantity: sort.quantity,

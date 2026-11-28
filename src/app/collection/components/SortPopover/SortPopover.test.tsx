@@ -74,6 +74,7 @@ describe("SortPopover", () => {
       <SortPopover
         sortCriteria={{
           [SortField.name]: SortDirection.ASC,
+          [SortField.set]: SortDirection.DESC,
           [SortField.quantity]: SortDirection.DESC,
         }}
         onChange={jest.fn()}
@@ -83,6 +84,7 @@ describe("SortPopover", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     const nameRow = screen.getByText("Name").parentElement!;
+    const setRow = screen.getByText("Set").parentElement!;
     const quantityRow = screen.getByText("Quantity").parentElement!;
 
     expect(
@@ -91,6 +93,14 @@ describe("SortPopover", () => {
     expect(
       within(nameRow).getByRole("button", { name: "None" }),
     ).not.toHaveAttribute("data-pressed");
+
+    expect(
+      within(setRow).getByRole("button", { name: "Desc" }),
+    ).toHaveAttribute("data-pressed");
+    expect(
+      within(setRow).getByRole("button", { name: "None" }),
+    ).not.toHaveAttribute("data-pressed");
+
     expect(
       within(quantityRow).getByRole("button", { name: "Desc" }),
     ).toHaveAttribute("data-pressed");
