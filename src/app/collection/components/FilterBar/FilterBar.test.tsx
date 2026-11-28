@@ -207,10 +207,10 @@ describe("FilterBar", () => {
     const quantityRow = screen.getByText("Quantity").parentElement!;
 
     expect(
-      within(nameRow).getByRole("button", { name: "Asc" }),
+      within(nameRow).getByRole("button", { name: "Ascending" }),
     ).toHaveAttribute("data-pressed");
     expect(
-      within(quantityRow).getByRole("button", { name: "Desc" }),
+      within(quantityRow).getByRole("button", { name: "Descending" }),
     ).toHaveAttribute("data-pressed");
   });
 
@@ -220,7 +220,9 @@ describe("FilterBar", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     const nameRow = screen.getByText("Name").parentElement!;
-    await user.click(within(nameRow).getByRole("button", { name: "Asc" }));
+    await user.click(
+      within(nameRow).getByRole("button", { name: "Ascending" }),
+    );
 
     expect(setSearchParams).toHaveBeenCalledWith({ sort: ["name.asc"] });
   });
@@ -235,7 +237,9 @@ describe("FilterBar", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     const quantityRow = screen.getByText("Quantity").parentElement!;
-    await user.click(within(quantityRow).getByRole("button", { name: "Desc" }));
+    await user.click(
+      within(quantityRow).getByRole("button", { name: "Descending" }),
+    );
 
     expect(setSearchParams).toHaveBeenCalledWith({
       sort: ["name.asc", "quantity.desc"],
@@ -255,7 +259,9 @@ describe("FilterBar", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     const nameRow = screen.getByText("Name").parentElement!;
-    await user.click(within(nameRow).getByRole("button", { name: "Desc" }));
+    await user.click(
+      within(nameRow).getByRole("button", { name: "Descending" }),
+    );
 
     expect(setSearchParams).toHaveBeenCalledWith({
       sort: ["name.desc", "quantity.desc"],

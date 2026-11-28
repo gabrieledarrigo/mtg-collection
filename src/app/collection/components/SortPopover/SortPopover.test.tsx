@@ -23,6 +23,18 @@ describe("SortPopover", () => {
     }
   });
 
+  it("should render the title once the popover is open", async () => {
+    const user = userEvent.setup();
+
+    render(<SortPopover onChange={jest.fn()} />);
+
+    await user.click(screen.getByRole("button", { name: "Sort" }));
+
+    const title = screen.getByRole("heading", { name: "Sort by" });
+
+    expect(title).toBeInTheDocument();
+  });
+
   it("should show an Asc, None and Desc button for every sort field when the sort button is clicked", async () => {
     const user = userEvent.setup();
 
@@ -31,16 +43,18 @@ describe("SortPopover", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     for (const field of Object.values(SortField)) {
-      const row = screen.getByText(SortPopoverLabel[field]).parentElement!;
+      const toggle = screen.getByRole("group", {
+        name: `Sort by ${SortPopoverLabel[field]}`,
+      });
 
       expect(
-        within(row).getByRole("button", { name: "Asc" }),
+        within(toggle).getByRole("button", { name: "Ascending" }),
       ).toBeInTheDocument();
       expect(
-        within(row).getByRole("button", { name: "None" }),
+        within(toggle).getByRole("button", { name: "None" }),
       ).toBeInTheDocument();
       expect(
-        within(row).getByRole("button", { name: "Desc" }),
+        within(toggle).getByRole("button", { name: "Descending" }),
       ).toBeInTheDocument();
     }
   });
@@ -53,16 +67,18 @@ describe("SortPopover", () => {
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
     for (const field of Object.values(SortField)) {
-      const row = screen.getByText(SortPopoverLabel[field]).parentElement!;
+      const toggle = screen.getByRole("group", {
+        name: `Sort by ${SortPopoverLabel[field]}`,
+      });
 
-      expect(within(row).getByRole("button", { name: "None" })).toHaveAttribute(
-        "data-pressed",
-      );
       expect(
-        within(row).getByRole("button", { name: "Asc" }),
+        within(toggle).getByRole("button", { name: "None" }),
+      ).toHaveAttribute("data-pressed");
+      expect(
+        within(toggle).getByRole("button", { name: "Ascending" }),
       ).not.toHaveAttribute("data-pressed");
       expect(
-        within(row).getByRole("button", { name: "Desc" }),
+        within(toggle).getByRole("button", { name: "Descending" }),
       ).not.toHaveAttribute("data-pressed");
     }
   });
@@ -83,29 +99,29 @@ describe("SortPopover", () => {
 
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
-    const nameRow = screen.getByText("Name").parentElement!;
-    const setRow = screen.getByText("Set").parentElement!;
-    const quantityRow = screen.getByText("Quantity").parentElement!;
+    const nameToggle = screen.getByText("Name").parentElement!;
+    const setToggle = screen.getByText("Set").parentElement!;
+    const quantityToggle = screen.getByText("Quantity").parentElement!;
 
     expect(
-      within(nameRow).getByRole("button", { name: "Asc" }),
+      within(nameToggle).getByRole("button", { name: "Ascending" }),
     ).toHaveAttribute("data-pressed");
     expect(
-      within(nameRow).getByRole("button", { name: "None" }),
+      within(nameToggle).getByRole("button", { name: "None" }),
     ).not.toHaveAttribute("data-pressed");
 
     expect(
-      within(setRow).getByRole("button", { name: "Desc" }),
+      within(setToggle).getByRole("button", { name: "Descending" }),
     ).toHaveAttribute("data-pressed");
     expect(
-      within(setRow).getByRole("button", { name: "None" }),
+      within(setToggle).getByRole("button", { name: "None" }),
     ).not.toHaveAttribute("data-pressed");
 
     expect(
-      within(quantityRow).getByRole("button", { name: "Desc" }),
+      within(quantityToggle).getByRole("button", { name: "Descending" }),
     ).toHaveAttribute("data-pressed");
     expect(
-      within(quantityRow).getByRole("button", { name: "None" }),
+      within(quantityToggle).getByRole("button", { name: "None" }),
     ).not.toHaveAttribute("data-pressed");
   });
 
@@ -121,10 +137,10 @@ describe("SortPopover", () => {
 
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
-    const quantityRow = screen.getByText("Quantity").parentElement!;
+    const quantityToggle = screen.getByText("Quantity").parentElement!;
 
     expect(
-      within(quantityRow).getByRole("button", { name: "None" }),
+      within(quantityToggle).getByRole("button", { name: "None" }),
     ).toHaveAttribute("data-pressed");
   });
 
@@ -138,8 +154,12 @@ describe("SortPopover", () => {
 
       await user.click(screen.getByRole("button", { name: "Sort" }));
 
-      const row = screen.getByText(SortPopoverLabel[field]).parentElement!;
-      await user.click(within(row).getByRole("button", { name: "Asc" }));
+      const toggle = screen.getByRole("group", {
+        name: `Sort by ${SortPopoverLabel[field]}`,
+      });
+      await user.click(
+        within(toggle).getByRole("button", { name: "Ascending" }),
+      );
 
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(onChange).toHaveBeenCalledWith({
@@ -159,8 +179,12 @@ describe("SortPopover", () => {
 
       await user.click(screen.getByRole("button", { name: "Sort" }));
 
-      const row = screen.getByText(SortPopoverLabel[field]).parentElement!;
-      await user.click(within(row).getByRole("button", { name: "Desc" }));
+      const toggle = screen.getByRole("group", {
+        name: `Sort by ${SortPopoverLabel[field]}`,
+      });
+      await user.click(
+        within(toggle).getByRole("button", { name: "Descending" }),
+      );
 
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(onChange).toHaveBeenCalledWith({
@@ -185,8 +209,10 @@ describe("SortPopover", () => {
 
       await user.click(screen.getByRole("button", { name: "Sort" }));
 
-      const row = screen.getByText(SortPopoverLabel[field]).parentElement!;
-      await user.click(within(row).getByRole("button", { name: "None" }));
+      const toggle = screen.getByRole("group", {
+        name: `Sort by ${SortPopoverLabel[field]}`,
+      });
+      await user.click(within(toggle).getByRole("button", { name: "None" }));
 
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(onChange).toHaveBeenCalledWith({ field, direction: null });
@@ -206,8 +232,10 @@ describe("SortPopover", () => {
 
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
-    const quantityRow = screen.getByText("Quantity").parentElement!;
-    await user.click(within(quantityRow).getByRole("button", { name: "Desc" }));
+    const quantityToggle = screen.getByText("Quantity").parentElement!;
+    await user.click(
+      within(quantityToggle).getByRole("button", { name: "Descending" }),
+    );
 
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith({
@@ -229,8 +257,10 @@ describe("SortPopover", () => {
 
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
-    const nameRow = screen.getByText("Name").parentElement!;
-    await user.click(within(nameRow).getByRole("button", { name: "Asc" }));
+    const nameToggle = screen.getByText("Name").parentElement!;
+    await user.click(
+      within(nameToggle).getByRole("button", { name: "Ascending" }),
+    );
 
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -242,8 +272,10 @@ describe("SortPopover", () => {
 
     await user.click(screen.getByRole("button", { name: "Sort" }));
 
-    const nameRow = screen.getByText("Name").parentElement!;
-    await user.click(within(nameRow).getByRole("button", { name: "Asc" }));
+    const nameToggle = screen.getByText("Name").parentElement!;
+    await user.click(
+      within(nameToggle).getByRole("button", { name: "Ascending" }),
+    );
 
     expect(screen.getByText("Name")).toBeInTheDocument();
   });

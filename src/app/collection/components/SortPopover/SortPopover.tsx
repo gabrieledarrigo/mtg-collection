@@ -54,6 +54,7 @@ export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
           <Icon name={IconName.SWAP_VERTICAL} size={20} />
         </Button>
       }
+      title="Sort by"
     >
       {sortFields.map((field) => (
         <div key={field} className={styles["sort-popover__toggle"]}>
@@ -65,7 +66,7 @@ export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
               {
                 value: SortDirection.ASC,
                 icon: IconName.ARROW_UPWARD,
-                label: "Asc",
+                label: "Ascending",
               },
               {
                 value: "none",
@@ -75,12 +76,13 @@ export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
               {
                 value: SortDirection.DESC,
                 icon: IconName.ARROW_DOWNWARD,
-                label: "Desc",
+                label: "Descending",
               },
             ]}
             variant={ToggleVariant.NEUTRAL}
             value={toggleValue(field)}
             onChange={onInternalChange(field)}
+            ariaLabel={`Sort by ${SortPopoverLabel[field]}`}
           />
         </div>
       ))}

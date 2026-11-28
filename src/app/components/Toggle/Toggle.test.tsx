@@ -60,6 +60,22 @@ describe("Toggle", () => {
     },
   );
 
+  it("should render the given aria-label", () => {
+    render(
+      <Toggle
+        options={defaultOptions}
+        value="a"
+        variant={ToggleVariant.PRIMARY}
+        onChange={() => {}}
+        ariaLabel="Toggle by"
+      />,
+    );
+
+    expect(
+      screen.getByRole("group", { name: "Toggle by" }),
+    ).toBeInTheDocument();
+  });
+
   it("should mark the selected option as pressed", () => {
     render(
       <Toggle
