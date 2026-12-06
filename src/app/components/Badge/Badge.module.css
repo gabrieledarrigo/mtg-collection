@@ -1,6 +1,8 @@
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   border-radius: var(--border-radius-sm);
+  border: 1px solid;
   font-size: var(--size-small);
   text-align: center;
   padding: var(--spacing-0-25) var(--spacing-0-5);
@@ -35,4 +37,14 @@
 .badge--danger {
   background-color: var(--color-danger);
   color: var(--color-white);
+}
+
+.badge--closable {
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--size-small);
+}
+
+.badge__close {
+  margin-left: var(--spacing-0-25);
 }

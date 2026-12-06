@@ -24,6 +24,7 @@ export type IconProps = {
   name: IconName;
   size?: number;
   color?: string;
+  className?: string;
 };
 
 const iconPaths: Record<IconName, string> = {
@@ -64,7 +65,12 @@ const iconPaths: Record<IconName, string> = {
     "M9.2,16.4V6.1L5.5,9.8l-2.1-2l7.2-7.2l7.2,7.2l-2.1,2l-3.7-3.7v10.4H9.2z M19.3,29.5l-7.2-7.2l2.1-2l3.7,3.7V13.6h2.9v10.4l3.7-3.7l2.1,2L19.3,29.5z",
 };
 
-export function Icon({ name, size = 30, color = "currentColor" }: IconProps) {
+export function Icon({
+  name,
+  size = 30,
+  color = "currentColor",
+  className,
+}: IconProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -73,6 +79,7 @@ export function Icon({ name, size = 30, color = "currentColor" }: IconProps) {
       width={size}
       fill={color}
       data-testid={`icon-${name}`}
+      className={className ?? undefined}
     >
       <path d={iconPaths[name]} />
     </svg>
