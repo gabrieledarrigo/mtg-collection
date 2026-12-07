@@ -12,6 +12,7 @@ import { Checkbox } from "@app/components/Checkbox/Checkbox";
 import { Select } from "@app/components/Select/Select";
 import { SortPopover, SortPopoverValue } from "../SortPopover/SortPopover";
 import styles from "./FilterBar.module.css";
+import { AppliedFilters } from "../AppliedFilters/AppliedFilters";
 
 export type FilterBarProps = {
   availableSets: {
@@ -137,6 +138,8 @@ export function FilterBar({ availableSets }: FilterBarProps) {
         />
 
         <SortPopover sortCriteria={params.sort} onChange={onSortChange} />
+
+        <AppliedFilters />
       </div>
     </div>
   );

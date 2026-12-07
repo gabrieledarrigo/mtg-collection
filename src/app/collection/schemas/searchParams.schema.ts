@@ -87,3 +87,7 @@ export const collectionSearchParams = z.object({
     .optional()
     .catch(undefined),
 });
+
+export type CollectionSearchParamKey = keyof z.infer<
+  typeof collectionSearchParams
+>;

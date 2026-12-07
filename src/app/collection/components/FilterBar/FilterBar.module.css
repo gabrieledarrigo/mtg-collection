@@ -39,6 +39,7 @@
 .filter__toggles {
   margin-top: var(--spacing-1);
   display: flex;
+  align-items: center;
   gap: var(--spacing-1);
 
   @media screen and (min-width: 768px) {
