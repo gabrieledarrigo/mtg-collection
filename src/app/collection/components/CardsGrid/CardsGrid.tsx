@@ -24,7 +24,7 @@ export function CardsGrid({ collectionItems }: CardsGridProps) {
           footer={
             <>
               <Badge
-                text={collectionItem.quantity}
+                text={`${collectionItem.quantity}x`}
                 variant={BadgeVariant.INFO}
                 title={`Quantity: ${collectionItem.quantity}`}
               />

@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { IconName } from "@app/components/Icon/Icon";
 import { Toggle, ToggleVariant } from "@app/components/Toggle/Toggle";
 import { useUpdateSearchParams } from "@app/hooks/useUpdateSearchParams";
-import { Color, ViewToggle } from "@app/lib/types";
+import { Color, ColorLabel, ViewToggle } from "@app/lib/types";
 import { collectionSearchParams } from "@app/collection/schemas/searchParams.schema";
 import { Input } from "@app/components/Input/Input";
 import { useDebounce } from "@app/hooks/useDebounce";
@@ -115,8 +115,8 @@ export function FilterBar({ availableSets }: FilterBarProps) {
                   <span className="visually-hidden">Filter by {color}</span>
                 </>
               }
-              title={`Filter by ${color}`}
-              ariaLabel={`Filter by ${color}`}
+              title={`Filter by ${ColorLabel[color]}`}
+              ariaLabel={`Filter by ${ColorLabel[color]}`}
             />
           ))}
         </div>

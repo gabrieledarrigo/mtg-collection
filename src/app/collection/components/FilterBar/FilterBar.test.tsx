@@ -201,7 +201,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     const quantityRow = screen.getByText("Quantity").parentElement!;
@@ -217,7 +217,7 @@ describe("FilterBar", () => {
   it("should add a sort to the search params when there is none", async () => {
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(
@@ -234,7 +234,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const quantityRow = screen.getByText("Quantity").parentElement!;
     await user.click(
@@ -256,7 +256,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(
@@ -278,7 +278,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(within(nameRow).getByRole("button", { name: "None" }));
@@ -293,7 +293,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(within(nameRow).getByRole("button", { name: "None" }));
