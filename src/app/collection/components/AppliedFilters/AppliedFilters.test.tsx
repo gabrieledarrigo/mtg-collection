@@ -23,16 +23,18 @@ describe("AppliedFilters", () => {
   it("renders a closable badge button for each applied search param representing a filter", () => {
     const searchParams = withSearchParams([
       ["color", "W"],
-      ["condition", "NM"],
+      ["condition", "NEAR_MINT"],
     ]);
 
     jest.spyOn(navigation, "useSearchParams").mockReturnValue(searchParams);
 
     render(<AppliedFilters />);
 
-    expect(screen.getByRole("button", { name: "Color W" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Condition NM" }),
+      screen.getByRole("button", { name: "Color: White" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Condition: Near mint" }),
     ).toBeInTheDocument();
   });
 
@@ -64,14 +66,16 @@ describe("AppliedFilters", () => {
   it("removes the filter from the search params when a user clicks on a badge", () => {
     const searchParams = withSearchParams([
       ["color", "W"],
-      ["condition", "NM"],
+      ["condition", "NEAR_MINT"],
     ]);
 
     jest.spyOn(navigation, "useSearchParams").mockReturnValue(searchParams);
 
     render(<AppliedFilters />);
 
-    const buttonElement = screen.getByRole("button", { name: "Condition NM" });
+    const buttonElement = screen.getByRole("button", {
+      name: "Condition: Near mint",
+    });
     buttonElement.click();
 
     expect(setSearchParams).toHaveBeenCalledWith({
@@ -82,7 +86,7 @@ describe("AppliedFilters", () => {
   it("renders a clear all button when the filters are two or more", () => {
     const searchParams = withSearchParams([
       ["color", "W"],
-      ["condition", "NM"],
+      ["condition", "NEAR_MINT"],
     ]);
 
     jest.spyOn(navigation, "useSearchParams").mockReturnValue(searchParams);
@@ -109,7 +113,7 @@ describe("AppliedFilters", () => {
   it("removes all filters from the search params when a user clicks on the clear all button", () => {
     const searchParams = withSearchParams([
       ["color", "W"],
-      ["condition", "NM"],
+      ["condition", "NEAR_MINT"],
     ]);
 
     jest.spyOn(navigation, "useSearchParams").mockReturnValue(searchParams);
@@ -135,7 +139,7 @@ describe("AppliedFilters", () => {
 
     render(<AppliedFilters />);
 
-    screen.getByRole("button", { name: "Color W" }).click();
+    screen.getByRole("button", { name: "Color: White" }).click();
 
     expect(setSearchParams).toHaveBeenCalledWith({ color: ["U"] });
   });

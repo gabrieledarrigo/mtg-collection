@@ -23,6 +23,34 @@ export enum ViewToggle {
   TABLE = "table",
 }
 
+export const LanguageLabel = {
+  EN: "English",
+  ES: "Spanish",
+  FR: "French",
+  DE: "German",
+  IT: "Italian",
+  PT: "Portuguese",
+  JA: "Japanese",
+  KO: "Korean",
+  RU: "Russian",
+  ZHS: "Simplified Chinese",
+  ZHT: "Traditional Chinese",
+  HE: "Hebrew",
+  LA: "Latin",
+  GRC: "Ancient Greek",
+  AR: "Arabic",
+  SA: "Sanskrit",
+  PH: "Phyrexian",
+} as const;
+
+export const ColorLabel = {
+  W: "White",
+  U: "Blu",
+  B: "Black",
+  R: "Red",
+  G: "Green",
+} as const;
+
 export enum Color {
   W = "W",
   U = "U",
@@ -30,6 +58,15 @@ export enum Color {
   R = "R",
   G = "G",
 }
+
+export const RarityLabel = {
+  COMMON: "Common",
+  UNCOMMON: "Uncommon",
+  RARE: "Rare",
+  SPECIAL: "Special",
+  MYTHIC: "Mythic",
+  BONUS: "Bonus",
+} as const;
 
 export enum SortField {
   name = "name",
