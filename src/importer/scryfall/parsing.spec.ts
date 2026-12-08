@@ -152,7 +152,7 @@ describe("parsing", () => {
           rarity: "common",
           type_line: "Instant",
           color_identity: [],
-          layout,
+          layout: layout as ScryfallLayout,
           image_uris: {
             small: "https://example.com/small.jpg",
             normal: "https://example.com/normal.jpg",
@@ -445,6 +445,38 @@ describe("parsing", () => {
       expect(() => toCardData(card)).toThrow(
         "No image found for card: DFC Without Images (tst/1)",
       );
+    });
+
+    it("should use the top-level images of a prepare card whose faces have none", () => {
+      const card = createMock<ScryfallCard.Any>({
+        id: "prepare-id",
+        name: "Elite Interceptor // Rejoinder",
+        set: "sos",
+        collector_number: "12",
+        lang: "en",
+        rarity: "common",
+        type_line: "Creature — Human Wizard // Instant",
+        color_identity: ["W"],
+        layout: "prepare" as ScryfallLayout,
+        image_uris: {
+          small: "https://example.com/small.jpg",
+          normal: "https://example.com/normal.jpg",
+          large: "https://example.com/large.jpg",
+        },
+        card_faces: [
+          { name: "Elite Interceptor", oracle_text: "Front text" },
+          { name: "Rejoinder", oracle_text: "Back text" },
+        ],
+      });
+
+      const result = toCardData(card);
+
+      expect(result).toMatchObject({
+        imageUrlSmall: "https://example.com/small.jpg",
+        imageUrlNormal: "https://example.com/normal.jpg",
+        imageUrlLarge: "https://example.com/large.jpg",
+        layout: "prepare",
+      });
     });
 
     it("should store card_faces as JSON string", () => {
