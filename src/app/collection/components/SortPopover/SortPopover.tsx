@@ -23,6 +23,10 @@ export const SortPopoverLabel: Record<SortField, string> = {
 
 export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
   const sortFields = Object.values(SortField) as SortField[];
+  const activeSortCount = Object.keys(sortCriteria ?? {}).length;
+
+  const sortTitle =
+    activeSortCount > 0 ? `Sort, ${activeSortCount} active` : "Sort";
 
   const toggleValue = (field: SortField) => {
     return sortCriteria?.[field] ?? "none";
@@ -49,10 +53,15 @@ export function SortPopover({ sortCriteria, onChange }: SortPopoverProps) {
         <Button
           variant={ButtonVariant.NEUTRAL}
           className={styles["sort-popover__button"]}
-          title="Sort"
-          aria-label="Sort"
+          title={sortTitle}
+          aria-label={sortTitle}
         >
           <Icon name={IconName.SWAP_VERTICAL} size={20} />
+          {activeSortCount > 0 && (
+            <span className={styles["sort-popover__count"]} aria-hidden="true">
+              {activeSortCount}
+            </span>
+          )}
         </Button>
       }
       title="Sort by"

@@ -14,7 +14,7 @@ import {
   FilterBarProps,
   SEARCH_DEBOUNCE_DELAY,
 } from "../FilterBar/FilterBar";
-import { Color, ViewToggle } from "@app/lib/types";
+import { Color, ColorLabel, ViewToggle } from "@app/lib/types";
 import * as navigation from "next/navigation";
 import * as hook from "@app/hooks/useUpdateSearchParams";
 
@@ -119,7 +119,7 @@ describe("FilterBar", () => {
 
     for (const color of Object.values(Color)) {
       const checkbox = screen.getByRole("checkbox", {
-        name: `Filter by ${color}`,
+        name: `Filter by ${ColorLabel[color]}`,
       });
 
       expect(checkbox).toBeInTheDocument();
@@ -131,7 +131,7 @@ describe("FilterBar", () => {
 
     for (const color of Object.values(Color)) {
       const checkbox = screen.getByRole("checkbox", {
-        name: `Filter by ${color}`,
+        name: `Filter by ${ColorLabel[color]}`,
       });
 
       await user.click(checkbox);
@@ -201,7 +201,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     const quantityRow = screen.getByText("Quantity").parentElement!;
@@ -217,7 +217,7 @@ describe("FilterBar", () => {
   it("should add a sort to the search params when there is none", async () => {
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(
@@ -234,7 +234,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const quantityRow = screen.getByText("Quantity").parentElement!;
     await user.click(
@@ -256,7 +256,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(
@@ -278,7 +278,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(within(nameRow).getByRole("button", { name: "None" }));
@@ -293,7 +293,7 @@ describe("FilterBar", () => {
 
     render(<FilterBar availableSets={availableSets} />);
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameRow = screen.getByText("Name").parentElement!;
     await user.click(within(nameRow).getByRole("button", { name: "None" }));

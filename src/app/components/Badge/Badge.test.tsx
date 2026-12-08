@@ -1,4 +1,4 @@
-import { describe, it, expect } from "@jest/globals";
+import { describe, it, expect, jest } from "@jest/globals";
 import { Badge, BadgeVariant } from "./Badge";
 import { render, screen } from "@testing-library/react";
 
@@ -6,6 +6,7 @@ describe("Badge", () => {
   it.each([
     BadgeVariant.PRIMARY,
     BadgeVariant.SECONDARY,
+    BadgeVariant.NEUTRAL,
     BadgeVariant.INFO,
     BadgeVariant.SUCCESS,
     BadgeVariant.DANGER,
@@ -25,5 +26,32 @@ describe("Badge", () => {
     const badgeElement = screen.getByTitle("Test Badge title");
 
     expect(badgeElement).toBeInTheDocument();
+  });
+
+  it("should render a clickable button with a close icon", () => {
+    const onClose = jest.fn();
+
+    render(
+      <Badge
+        text="Closable"
+        variant={BadgeVariant.PRIMARY}
+        onClose={onClose}
+      />,
+    );
+
+    const buttonElement = screen.getByRole("button", {
+      name: "Closable",
+    });
+
+    buttonElement.click();
+
+    expect(buttonElement).toBeInTheDocument();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("should not render a button without onClose", () => {
+    render(<Badge text="Static" variant={BadgeVariant.PRIMARY} />);
+
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

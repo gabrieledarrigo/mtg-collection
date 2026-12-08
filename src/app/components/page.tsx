@@ -69,10 +69,64 @@ export default function Home() {
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <Badge text="Primary" variant={BadgeVariant.PRIMARY} />
           <Badge text="Secondary" variant={BadgeVariant.SECONDARY} />
+          <Badge text="Neutral" variant={BadgeVariant.NEUTRAL} />
           <Badge text="Info" variant={BadgeVariant.INFO} />
           <Badge text="Success" variant={BadgeVariant.SUCCESS} />
           <Badge text="Danger" variant={BadgeVariant.DANGER} />
           <Badge text="Warning" variant={BadgeVariant.WARNING} />
+        </div>
+
+        <h2>Badge with close</h2>
+        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+          <Badge
+            text="Color: White"
+            variant={BadgeVariant.PRIMARY}
+            onClose={() => {
+              alert("Color: White, Clicked");
+            }}
+          />
+          <Badge
+            text="Color: Red"
+            variant={BadgeVariant.SECONDARY}
+            onClose={() => {
+              alert("Color: Red, Clicked");
+            }}
+          />
+          <Badge
+            text="Condition: NM"
+            variant={BadgeVariant.NEUTRAL}
+            onClose={() => {
+              alert("Condition: NM, Clicked");
+            }}
+          />
+          <Badge
+            text="Rarity: common"
+            variant={BadgeVariant.INFO}
+            onClose={() => {
+              alert("Condition: NM, Clicked");
+            }}
+          />
+          <Badge
+            text="Set: Ravnica"
+            variant={BadgeVariant.SUCCESS}
+            onClose={() => {
+              alert("Set: Ravnica, Clicked");
+            }}
+          />
+          <Badge
+            text="Foil: YES"
+            variant={BadgeVariant.DANGER}
+            onClose={() => {
+              alert("Foil: YES, Clicked");
+            }}
+          />
+          <Badge
+            text="Quantity: 12"
+            variant={BadgeVariant.WARNING}
+            onClose={() => {
+              alert("Quantity: 12, Clicked");
+            }}
+          />
         </div>
 
         <h2>Button</h2>

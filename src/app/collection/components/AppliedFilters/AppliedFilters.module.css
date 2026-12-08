@@ -1,0 +1,12 @@
+.applied-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.applied-filters__clear {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
