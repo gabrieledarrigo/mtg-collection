@@ -120,6 +120,14 @@ describe("cardtrader", () => {
     it("should handle complex cases", () => {
       expect(normalizeCollectorNumber("T 001/456")).toBe("456");
     });
+
+    it("should keep the letter case of The List collector numbers", () => {
+      expect(normalizeCollectorNumber("M10-128")).toBe("M10-128");
+    });
+
+    it("should keep a leading 't' that is not followed by a digit", () => {
+      expect(normalizeCollectorNumber("TSR-123")).toBe("TSR-123");
+    });
   });
 
   describe("normalizeOrderItem", () => {

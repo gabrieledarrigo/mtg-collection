@@ -1,9 +1,17 @@
 import { Language, Rarity } from "@database/generated/browser";
 import { CardData } from "@importer/collection";
-import { ScryfallCard, ScryfallLayout } from "@scryfall/api-types";
+import {
+  ScryfallCard,
+  ScryfallLayout,
+  ScryfallLayoutLike,
+} from "@scryfall/api-types";
 import assert from "assert";
 
-export const WITHOUT_CARD_FACES: ScryfallLayout[] = [
+type MissingLayout = "prepare" | "case";
+
+type Layout = ScryfallLayoutLike | MissingLayout;
+
+export const WITHOUT_CARD_FACES: Layout[] = [
   ScryfallLayout.Normal,
   ScryfallLayout.Meld,
   ScryfallLayout.Leveler,
@@ -22,9 +30,11 @@ export const WITHOUT_CARD_FACES: ScryfallLayout[] = [
   ScryfallLayout.Split,
   ScryfallLayout.Flip,
   ScryfallLayout.Adventure,
+  "prepare",
+  "case",
 ];
 
-export const WITH_CARD_FACES: ScryfallLayout[] = [
+export const WITH_CARD_FACES: Layout[] = [
   ScryfallLayout.Transform,
   ScryfallLayout.ModalDfc,
   ScryfallLayout.DoubleFacedToken,
@@ -44,7 +54,7 @@ function getCardImageUris(card: ScryfallCard.Any): {
   normal: string;
   large: string;
 } {
-  if (WITHOUT_CARD_FACES.includes(card.layout as ScryfallLayout)) {
+  if (WITHOUT_CARD_FACES.includes(card.layout)) {
     const singleFaced = card as ScryfallCard.AnySingleFaced;
 
     assert(
@@ -55,7 +65,7 @@ function getCardImageUris(card: ScryfallCard.Any): {
     return singleFaced.image_uris;
   }
 
-  if (WITH_CARD_FACES.includes(card.layout as ScryfallLayout)) {
+  if (WITH_CARD_FACES.includes(card.layout)) {
     const doubleFaced = card as ScryfallCard.AnyDoubleSidedSplit;
 
     const frontFaceImageUris = doubleFaced.card_faces?.[0]?.image_uris;

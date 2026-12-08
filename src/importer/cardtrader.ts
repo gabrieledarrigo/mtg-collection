@@ -144,15 +144,15 @@ export function normalizeBoolean(value: string): boolean {
 
 /**
  * Reduces a CardTrader collector number to the bare number used by Scryfall.
+ * Keeps the original letter case, because Scryfall matches collector numbers like "M10-128" case-sensitively.
  *
  * @param collectorNumber - The raw collector number, optionally prefixed with a token marker, a set size (e.g. "123/264"), or leading zeroes.
- * @returns The lowercased collector number stripped of whitespace, the leading "t", the set size prefix, and leading zeroes.
+ * @returns The collector number stripped of whitespace, the token marker "t" or "T" before a digit, the set size prefix, and leading zeroes.
  */
 export function normalizeCollectorNumber(collectorNumber: string): string {
   const parsed = collectorNumber
-    .toLowerCase()
     .replace(/\s+/g, "")
-    .replace(/^t/, "")
+    .replace(/^t(?=\d)/i, "")
     .replace(/^\d+\//, "")
     .replace(/^0+/, "");
 
