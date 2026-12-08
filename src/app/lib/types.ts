@@ -1,4 +1,6 @@
-export const ConditionTag = {
+import { Condition, Language, Rarity } from "@database/models";
+
+export const ConditionTag: Record<Condition, string> = {
   MINT: "MT",
   NEAR_MINT: "NM",
   EXCELLENT: "EX",
@@ -6,9 +8,9 @@ export const ConditionTag = {
   LIGHT_PLAYED: "LP",
   PLAYED: "PL",
   POOR: "PO",
-} as const;
+};
 
-export const ConditionLabel = {
+export const ConditionLabel: Record<Condition, string> = {
   MINT: "Mint",
   NEAR_MINT: "Near mint",
   EXCELLENT: "Excellent",
@@ -16,14 +18,9 @@ export const ConditionLabel = {
   LIGHT_PLAYED: "Light played",
   PLAYED: "Played",
   POOR: "Poor",
-} as const;
+};
 
-export enum ViewToggle {
-  GRID = "grid",
-  TABLE = "table",
-}
-
-export const LanguageLabel = {
+export const LanguageLabel: Record<Language, string> = {
   EN: "English",
   ES: "Spanish",
   FR: "French",
@@ -41,15 +38,24 @@ export const LanguageLabel = {
   AR: "Arabic",
   SA: "Sanskrit",
   PH: "Phyrexian",
-} as const;
+};
 
-export const ColorLabel = {
+export const ColorLabel: Record<Color, string> = {
   W: "White",
-  U: "Blu",
+  U: "Blue",
   B: "Black",
   R: "Red",
   G: "Green",
-} as const;
+};
+
+export const RarityLabel: Record<Rarity, string> = {
+  COMMON: "Common",
+  UNCOMMON: "Uncommon",
+  RARE: "Rare",
+  SPECIAL: "Special",
+  MYTHIC: "Mythic",
+  BONUS: "Bonus",
+};
 
 export enum Color {
   W = "W",
@@ -59,14 +65,10 @@ export enum Color {
   G = "G",
 }
 
-export const RarityLabel = {
-  COMMON: "Common",
-  UNCOMMON: "Uncommon",
-  RARE: "Rare",
-  SPECIAL: "Special",
-  MYTHIC: "Mythic",
-  BONUS: "Bonus",
-} as const;
+export enum ViewToggle {
+  GRID = "grid",
+  TABLE = "table",
+}
 
 export enum SortField {
   name = "name",

@@ -14,7 +14,7 @@ import {
   FilterBarProps,
   SEARCH_DEBOUNCE_DELAY,
 } from "../FilterBar/FilterBar";
-import { Color, ViewToggle } from "@app/lib/types";
+import { Color, ColorLabel, ViewToggle } from "@app/lib/types";
 import * as navigation from "next/navigation";
 import * as hook from "@app/hooks/useUpdateSearchParams";
 
@@ -119,7 +119,7 @@ describe("FilterBar", () => {
 
     for (const color of Object.values(Color)) {
       const checkbox = screen.getByRole("checkbox", {
-        name: `Filter by ${color}`,
+        name: `Filter by ${ColorLabel[color]}`,
       });
 
       expect(checkbox).toBeInTheDocument();
@@ -131,7 +131,7 @@ describe("FilterBar", () => {
 
     for (const color of Object.values(Color)) {
       const checkbox = screen.getByRole("checkbox", {
-        name: `Filter by ${color}`,
+        name: `Filter by ${ColorLabel[color]}`,
       });
 
       await user.click(checkbox);

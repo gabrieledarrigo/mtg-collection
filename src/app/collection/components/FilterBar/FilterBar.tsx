@@ -112,7 +112,9 @@ export function FilterBar({ availableSets }: FilterBarProps) {
                   <i
                     className={`mi mi-2x mi-mana mi-${color.toLowerCase()}`}
                   ></i>
-                  <span className="visually-hidden">Filter by {color}</span>
+                  <span className="visually-hidden">
+                    Filter by {ColorLabel[color]}
+                  </span>
                 </>
               }
               title={`Filter by ${ColorLabel[color]}`}

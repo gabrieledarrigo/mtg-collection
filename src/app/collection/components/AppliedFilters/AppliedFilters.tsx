@@ -4,11 +4,13 @@ import { useSearchParams } from "next/navigation";
 import styles from "./AppliedFilters.module.css";
 import { CollectionSearchParamKey } from "@app/collection/schemas/searchParams.schema";
 import {
+  Color,
   ColorLabel,
   ConditionLabel,
   LanguageLabel,
   RarityLabel,
 } from "@app/lib/types";
+import { Condition, Language, Rarity } from "@database/models";
 
 export type FilterKey = Exclude<
   CollectionSearchParamKey,
@@ -29,13 +31,11 @@ export const ApplicableFilterValue: Record<
   (value: string) => string
 > = {
   setCode: (value) => value.toLocaleUpperCase(),
-  color: (value) => ColorLabel[value as keyof typeof ColorLabel] ?? value,
-  rarity: (value) => RarityLabel[value as keyof typeof RarityLabel] ?? value,
-  condition: (value) =>
-    ConditionLabel[value as keyof typeof ConditionLabel] ?? value,
-  language: (value) =>
-    LanguageLabel[value as keyof typeof LanguageLabel] ?? value,
-  foil: (value) => value,
+  color: (value) => ColorLabel[value as Color] ?? value,
+  rarity: (value) => RarityLabel[value as Rarity] ?? value,
+  condition: (value) => ConditionLabel[value as Condition] ?? value,
+  language: (value) => LanguageLabel[value as Language] ?? value,
+  foil: (value) => (value === "true" ? "Yes" : "No"),
 };
 
 const isApplicableFilter = (param: string): param is FilterKey => {
@@ -64,7 +64,7 @@ export function AppliedFilters() {
   };
 
   const onClearAll = () => {
-    const entries = appliedFilters.map(([filter]) => [filter, null]);
+    const entries = appliedFilters.map(([filter]) => [filter, null] as const);
     const params = Object.fromEntries(entries);
 
     setSearchParams(params);

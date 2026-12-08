@@ -97,7 +97,7 @@ describe("SortPopover", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameToggle = screen.getByText("Name").parentElement!;
     const setToggle = screen.getByText("Set").parentElement!;
@@ -135,7 +135,7 @@ describe("SortPopover", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const quantityToggle = screen.getByText("Quantity").parentElement!;
 
@@ -207,7 +207,7 @@ describe("SortPopover", () => {
         />,
       );
 
-      await user.click(screen.getByRole("button", { name: "Sort" }));
+      await user.click(screen.getByRole("button", { name: /Sort/ }));
 
       const toggle = screen.getByRole("group", {
         name: `Sort by ${SortPopoverLabel[field]}`,
@@ -230,7 +230,7 @@ describe("SortPopover", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const quantityToggle = screen.getByText("Quantity").parentElement!;
     await user.click(
@@ -255,7 +255,7 @@ describe("SortPopover", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Sort" }));
+    await user.click(screen.getByRole("button", { name: /Sort/ }));
 
     const nameToggle = screen.getByText("Name").parentElement!;
     await user.click(
