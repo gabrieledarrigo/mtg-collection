@@ -69,6 +69,7 @@ export default function Home() {
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <Badge text="Primary" variant={BadgeVariant.PRIMARY} />
           <Badge text="Secondary" variant={BadgeVariant.SECONDARY} />
+          <Badge text="Neutral" variant={BadgeVariant.NEUTRAL} />
           <Badge text="Info" variant={BadgeVariant.INFO} />
           <Badge text="Success" variant={BadgeVariant.SUCCESS} />
           <Badge text="Danger" variant={BadgeVariant.DANGER} />
@@ -78,45 +79,52 @@ export default function Home() {
         <h2>Badge with close</h2>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <Badge
-            text="Color White"
+            text="Color: White"
             variant={BadgeVariant.PRIMARY}
             onClose={() => {
-              alert("Color White Clicked");
+              alert("Color: White, Clicked");
             }}
           />
           <Badge
-            text="Color Red"
+            text="Color: Red"
             variant={BadgeVariant.SECONDARY}
             onClose={() => {
-              alert("Color Red Clicked");
+              alert("Color: Red, Clicked");
             }}
           />
           <Badge
-            text="Condition NM"
+            text="Condition: NM"
+            variant={BadgeVariant.NEUTRAL}
+            onClose={() => {
+              alert("Condition: NM, Clicked");
+            }}
+          />
+          <Badge
+            text="Rarity: common"
             variant={BadgeVariant.INFO}
             onClose={() => {
-              alert("Condition NM Clicked");
+              alert("Condition: NM, Clicked");
             }}
           />
           <Badge
-            text="Set Ravnica"
+            text="Set: Ravnica"
             variant={BadgeVariant.SUCCESS}
             onClose={() => {
-              alert("Set Ravnica Clicked");
+              alert("Set: Ravnica, Clicked");
             }}
           />
           <Badge
-            text="Foil YES"
+            text="Foil: YES"
             variant={BadgeVariant.DANGER}
             onClose={() => {
-              alert("Foil YES Clicked");
+              alert("Foil: YES, Clicked");
             }}
           />
           <Badge
-            text="Quantity 12"
+            text="Quantity: 12"
             variant={BadgeVariant.WARNING}
             onClose={() => {
-              alert("Quantity 12 Clicked");
+              alert("Quantity: 12, Clicked");
             }}
           />
         </div>

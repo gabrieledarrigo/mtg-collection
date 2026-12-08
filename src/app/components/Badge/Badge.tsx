@@ -4,6 +4,7 @@ import styles from "./Badge.module.css";
 export enum BadgeVariant {
   PRIMARY = "primary",
   SECONDARY = "secondary",
+  NEUTRAL = "neutral",
   INFO = "info",
   SUCCESS = "success",
   DANGER = "danger",

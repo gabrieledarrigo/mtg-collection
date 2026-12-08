@@ -6,6 +6,7 @@ describe("Badge", () => {
   it.each([
     BadgeVariant.PRIMARY,
     BadgeVariant.SECONDARY,
+    BadgeVariant.NEUTRAL,
     BadgeVariant.INFO,
     BadgeVariant.SUCCESS,
     BadgeVariant.DANGER,
